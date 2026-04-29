@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melba Carolina Bohorquez - Financial Planner Skandia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js para gráficas interactivas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Configuración personalizada de Tailwind para colores Skandia -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        skandia: {
+                            DEFAULT: '#00D154', // Verde brillante Skandia
+                            dark: '#00A341',
+                            light: '#33E076'
+                        },
+                        brandDark: '#0B1120',
+                        brandGray: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados y animaciones */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 209, 84, 0.1), 0 10px 10px -5px rgba(0, 209, 84, 0.04);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #00D154, #33E076);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Background con patrón sutil */
+        .hero-bg {
+            background-color: #0B1120;
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 209, 84, 0.08), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(0, 209, 84, 0.05), transparent 25%);
+        }
+    </style>
+</head>
+<body class="bg-brandDark text-gray-200 antialiased selection:bg-skandia selection:text-white">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-brandDark/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <!-- Logo / Nombre -->
+                    <div class="w-10 h-10 rounded-full bg-skandia flex items-center justify-center text-brandDark font-bold text-xl">
+                        MB
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl block text-white tracking-tight">Melba Bohorquez</span>
+                        <span class="text-xs text-skandia font-medium uppercase tracking-wider">Financial Planner</span>
+                    </div>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-gray-300 hover:text-skandia transition-colors text-sm font-medium">Inicio</a>
+                    <a href="#respaldo" class="text-gray-300 hover:text-skandia transition-colors text-sm font-medium">Respaldo</a>
+                    <a href="#modelo" class="text-gray-300 hover:text-skandia transition-colors text-sm font-medium">El Modelo</a>
+                    <a href="#servicios" class="text-gray-300 hover:text-skandia transition-colors text-sm font-medium">Servicios</a>
+                    <a href="#contacto" class="bg-skandia text-brandDark px-6 py-2 rounded-full font-bold hover:bg-skandia-light transition-colors shadow-[0_0_15px_rgba(0,209,84,0.3)] hover:shadow-[0_0_25px_rgba(0,209,84,0.5)]">
+                        Contáctame
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brandGray border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-skandia hover:bg-gray-800 rounded-md">Inicio</a>
+                <a href="#respaldo" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-skandia hover:bg-gray-800 rounded-md">Respaldo</a>
+                <a href="#modelo" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-skandia hover:bg-gray-800 rounded-md">El Modelo</a>
+                <a href="#servicios" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-skandia hover:bg-gray-800 rounded-md">Servicios</a>
+                <a href="#contacto" class="block px-3 py-2 text-base font-bold text-skandia hover:bg-gray-800 rounded-md">Contáctame</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-up">
+                    <div class="inline-block px-4 py-1 rounded-full bg-brandGray border border-gray-700 text-sm font-medium text-skandia mb-6">
+                        <i class="fas fa-certificate mr-2"></i> Certificada por AMV
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-white leading-tight mb-6">
+                        Construyamos la <span class="gradient-text">mejor versión</span> de tu futuro financiero.
+                    </h1>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-xl">
+                        Soy el puente entre tus sueños y tu bienestar financiero real. A través del ADN de Skandia: <span class="text-white font-semibold">educar, informar e inspirar</span>, diseñaremos un plan a tu medida.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contacto" class="flex items-center justify-center gap-2 bg-skandia text-brandDark px-8 py-4 rounded-full font-bold text-lg hover:bg-skandia-light transition-all shadow-[0_0_20px_rgba(0,209,84,0.3)] hover:scale-105">
+                            Agenda una cita <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#modelo" class="flex items-center justify-center px-8 py-4 rounded-full font-bold text-white border border-gray-600 hover:border-skandia hover:text-skandia transition-all">
+                            Conoce el método
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative fade-in-up" style="transition-delay: 0.2s;">
+                    <!-- Decoración visual en lugar de foto directa, dado que es landing corporativo -->
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-skandia/20 to-transparent rounded-full animate-pulse" style="animation-duration: 4s;"></div>
+                        <div class="absolute inset-4 border border-skandia/30 rounded-full border-dashed animate-[spin_20s_linear_infinite]"></div>
+                        <div class="absolute inset-8 bg-brandGray rounded-full shadow-2xl overflow-hidden flex items-center justify-center p-8 border border-gray-700 relative z-10">
+                            <!-- Gráfica abstracta de crecimiento -->
+                            <div class="text-center">
+                                <i class="fas fa-chart-line text-8xl text-skandia mb-4"></i>
+                                <h3 class="text-2xl font-bold text-white">Tu Patrimonio</h3>
+                                <p class="text-skandia font-medium mt-2">En crecimiento constante</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute top-10 -left-6 bg-brandGray border border-gray-700 p-4 rounded-xl shadow-lg flex items-center gap-3 z-20 hover-card">
+                            <div class="w-10 h-10 rounded-full bg-skandia/10 flex items-center justify-center text-skandia">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Respaldo</p>
+                                <p class="text-sm font-bold text-white">Global</p>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute bottom-20 -right-6 bg-brandGray border border-gray-700 p-4 rounded-xl shadow-lg flex items-center gap-3 z-20 hover-card">
+                            <div class="w-10 h-10 rounded-full bg-skandia/10 flex items-center justify-center text-skandia">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Experiencia</p>
+                                <p class="text-sm font-bold text-white">+65 Años</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Respaldo e Impacto (Cifras) -->
+    <section id="respaldo" class="py-24 bg-brandDark relative border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-sm font-bold text-skandia tracking-widest uppercase mb-2">Respaldo Global</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-white">La fuerza de un gigante financiero</h3>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+                    Hacemos parte de CMIG International y Skandia LATAM. Nuestro impacto a nivel nacional y global garantiza la seguridad de tus inversiones.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-gray-700 hover:border-skandia transition-colors fade-in-up hover-card">
+                    <i class="fas fa-globe-americas text-4xl text-skandia mb-4"></i>
+                    <h4 class="text-3xl font-bold text-white mb-1 counter" data-target="10.3">0</h4>
+                    <p class="text-skandia font-semibold mb-2">Billones USD</p>
+                    <p class="text-sm text-gray-400">En activos bajo administración a nivel global.</p>
+                </div>
+                
+                <!-- Stat Card 2 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-gray-700 hover:border-skandia transition-colors fade-in-up hover-card" style="transition-delay: 0.1s;">
+                    <i class="fas fa-coins text-4xl text-skandia mb-4"></i>
+                    <h4 class="text-3xl font-bold text-white mb-1 counter" data-target="41">0</h4>
+                    <p class="text-skandia font-semibold mb-2">Billones COP</p>
+                    <p class="text-sm text-gray-400">Activos administrados por el Conglomerado en Colombia.</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-gray-700 hover:border-skandia transition-colors fade-in-up hover-card" style="transition-delay: 0.2s;">
+                    <i class="fas fa-users text-4xl text-skandia mb-4"></i>
+                    <h4 class="text-3xl font-bold text-white mb-1">
+                        +<span class="counter" data-target="271">0</span>K
+                    </h4>
+                    <p class="text-skandia font-semibold mb-2">Empresas</p>
+                    <p class="text-sm text-gray-400">Confían en nuestras soluciones corporativas.</p>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-gray-700 hover:border-skandia transition-colors fade-in-up hover-card" style="transition-delay: 0.3s;">
+                    <i class="fas fa-hand-holding-usd text-4xl text-skandia mb-4"></i>
+                    <h4 class="text-3xl font-bold text-white mb-1">
+                        <span class="counter" data-target="65">0</span>+
+                    </h4>
+                    <p class="text-skandia font-semibold mb-2">Años de Historia</p>
+                    <p class="text-sm text-gray-400">Construyendo un método comprobado de éxito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADN y Gráfica Interactiva -->
+    <section class="py-24 bg-brandGray border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Nuestro ADN: <br><span class="gradient-text">Educar, Informar, Inspirar</span></h2>
+                    <p class="text-gray-400 mb-8">
+                        Tomar decisiones informadas es el secreto del éxito financiero. Mi compromiso es mantenerte al tanto del mercado y transformar tus sueños en metas accionables.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-skandia/10 flex-shrink-0 flex items-center justify-center border border-skandia/30">
+                                <i class="fas fa-book-open text-skandia text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Educar</h4>
+                                <p class="text-sm text-gray-400 mt-1">Entender el aporte al futuro financiero y cómo cada decisión construye tu patrimonio.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-skandia/10 flex-shrink-0 flex items-center justify-center border border-skandia/30">
+                                <i class="fas fa-newspaper text-skandia text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Informar</h4>
+                                <p class="text-sm text-gray-400 mt-1">Conocimiento constante sobre el entorno y los mercados para anticiparnos a las oportunidades.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-skandia/10 flex-shrink-0 flex items-center justify-center border border-skandia/30">
+                                <i class="fas fa-lightbulb text-skandia text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Inspirar</h4>
+                                <p class="text-sm text-gray-400 mt-1">Transformamos sueños en metas reales, motivándote a tomar acción hoy mismo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfica de Proyección Interactiva -->
+                <div class="bg-brandDark p-6 md:p-8 rounded-3xl border border-gray-700 shadow-2xl fade-in-up relative">
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-skandia/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-skandia/10 rounded-full blur-2xl"></div>
+                    
+                    <h3 class="text-xl font-bold text-white mb-2 relative z-10">Proyección de Crecimiento</h3>
+                    <p class="text-sm text-gray-400 mb-6 relative z-10">El poder de la planeación y el interés compuesto a lo largo del tiempo.</p>
+                    
+                    <div class="relative h-64 w-full z-10">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- El Modelo Skandia (Los 3 Pasos) -->
+    <section id="modelo" class="py-24 bg-brandDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-sm font-bold text-skandia tracking-widest uppercase mb-2">El Modelo Skandia</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-white">Planeación estrictamente a tu medida</h3>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+                    Entendemos que cada cliente es único. Creamos un plan pensado exclusivamente en ti siguiendo 3 pasos fundamentales.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Línea conectora (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-800 -z-0 -translate-y-1/2"></div>
+                
+                <!-- Paso 1 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-gray-700 relative z-10 hover-card fade-in-up text-center">
+                    <div class="w-16 h-16 mx-auto bg-brandDark border-2 border-skandia rounded-full flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,209,84,0.2)]">
+                        <span class="text-2xl font-bold text-skandia">1</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Diagnóstico Profundo</h4>
+                    <p class="text-gray-400 text-sm">
+                        Revisamos tu ciclo de vida, intereses y tu forma actual de administrar recursos para tener una radiografía clara.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-gray-700 relative z-10 hover-card fade-in-up text-center" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 mx-auto bg-brandDark border-2 border-skandia rounded-full flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,209,84,0.2)]">
+                        <span class="text-2xl font-bold text-skandia">2</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Diseño Personalizado</h4>
+                    <p class="text-gray-400 text-sm">
+                        Buscamos la mezcla perfecta de inversión, ahorro, seguros y retiro para trazar la ruta hacia tus objetivos.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="bg-brandGray p-8 rounded-2xl border border-skandia relative z-10 hover-card fade-in-up text-center shadow-[0_0_30px_rgba(0,209,84,0.1)]" style="transition-delay: 0.2s;">
+                    <div class="absolute -top-3 -right-3 bg-skandia text-brandDark text-xs font-bold px-3 py-1 rounded-full">Actual</div>
+                    <div class="w-16 h-16 mx-auto bg-skandia rounded-full flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,209,84,0.5)]">
+                        <span class="text-2xl font-bold text-brandDark">3</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Un Nuevo Comienzo</h4>
+                    <p class="text-gray-400 text-sm">
+                        Vivimos las metas como nuestras. Te acompaño continuamente para tomar las mejores decisiones en cada etapa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Propuesta de Valor / Servicios -->
+    <section id="servicios" class="py-24 bg-brandGray border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Soluciones integrales para cada necesidad</h2>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+                    A través de nuestras líneas de negocio (Planeación Financiera, Wealth Management y Asset Management), ofrezco un portafolio robusto.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Servicio 1: Inversión -->
+                <div class="group bg-brandDark p-8 rounded-3xl border border-gray-700 hover:border-skandia transition-all duration-300 flex flex-col sm:flex-row gap-6 fade-in-up">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-skandia to-skandia-dark flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chart-pie text-2xl text-brandDark"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-skandia transition-colors">Inversión</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Impulso al crecimiento de ahorros y optimización tributaria del capital. Identificamos las mejores oportunidades usando vehículos como FIC y fideicomisos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Servicio 2: Ahorro -->
+                <div class="group bg-brandDark p-8 rounded-3xl border border-gray-700 hover:border-skandia transition-all duration-300 flex flex-col sm:flex-row gap-6 fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-skandia to-skandia-dark flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-piggy-bank text-2xl text-brandDark"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-skandia transition-colors">Ahorro Inteligente</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Una cosa es ahorrar y otra es saber ahorrar. Foco en protección familiar y ventajas tributarias alineadas a tus prioridades reales a corto y largo plazo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Servicio 3: Seguridad -->
+                <div class="group bg-brandDark p-8 rounded-3xl border border-gray-700 hover:border-skandia transition-all duration-300 flex flex-col sm:flex-row gap-6 fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-skandia to-skandia-dark flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-user-shield text-2xl text-brandDark"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-skandia transition-colors">Seguridad y Protección</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Promesa de protección frente a eventualidades. Cuidado del patrimonio familiar y soluciones especializadas de gestión de pasivos pensionales.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Servicio 4: Créditos -->
+                <div class="group bg-brandDark p-8 rounded-3xl border border-gray-700 hover:border-skandia transition-all duration-300 flex flex-col sm:flex-row gap-6 fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-skandia to-skandia-dark flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-hand-holding-usd text-2xl text-brandDark"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-skandia transition-colors">Créditos</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Liquidez estratégica sin afectar ahorros e inversiones. Respaldado por el Fondo de Pensiones Voluntarias Skandia Multifund o Fondo Alternativo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section / CTA -->
+    <section id="contacto" class="py-24 bg-skandia relative overflow-hidden">
+        <!-- Elementos decorativos del fondo -->
+        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBoNDB2NDBIMHoiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTIwIDIwTDAgMG00MCAwbC0yMCAyMG0yMCAyMEwyMCAyMG0wIDBsLTIwIDIwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4=')]"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-brandDark mb-6 fade-in-up">Empieza a construir tu futuro hoy</h2>
+            <p class="text-brandDark/80 font-medium text-lg mb-10 max-w-2xl mx-auto fade-in-up" style="transition-delay: 0.1s;">
+                Como tu Financial Planner, estoy aquí para guiarte en cada paso. Escríbeme y agendemos nuestro primer diagnóstico gratuito.
+            </p>
+            
+            <div class="bg-brandDark rounded-3xl p-8 md:p-12 shadow-2xl fade-in-up" style="transition-delay: 0.2s;">
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                    
+                    <!-- Columna Izquierda: Foto y Perfil -->
+                    <div class="lg:w-1/3 flex flex-col items-center text-center">
+                        <!-- Contenedor circular para la foto -->
+                        <div class="w-48 h-48 rounded-full border-4 border-skandia overflow-hidden shadow-[0_0_25px_rgba(0,209,84,0.3)] mb-5 bg-brandGray">
+                            <!-- IMPORTANTE: REEMPLAZA EL ENLACE "src" CON LA RUTA DE TU FOTO REAL -->
+                            <img src="https://via.placeholder.com/400x400/1E293B/00D154?text=Tu+Foto+Aca" alt="Melba Bohorquez" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-white font-bold text-2xl">Melba Bohorquez</h3>
+                        <p class="text-skandia font-medium uppercase tracking-wide text-sm mt-1">Financial Planner</p>
+                    </div>
+
+                    <!-- Columna Derecha: Botones de Contacto -->
+                    <div class="lg:w-2/3 w-full flex flex-col sm:flex-row gap-6">
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/573134971974?text=Hola%20Melba,%20quisiera%20asesor%C3%ADa%20financiera" target="_blank" class="flex flex-col items-center p-6 bg-brandGray rounded-2xl w-full sm:w-1/2 hover:border-skandia border border-transparent transition-all group">
+                            <div class="w-16 h-16 bg-[#25D366]/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fab fa-whatsapp text-3xl text-[#25D366]"></i>
+                            </div>
+                            <h4 class="text-white font-bold text-xl mb-1">WhatsApp</h4>
+                            <p class="text-skandia font-mono mb-2">+57 313 497 1974</p>
+                            <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Escríbeme ahora</span>
+                        </a>
+
+                        <!-- Email -->
+                        <a href="mailto:mbohorquez@fp.skandia.com.co" class="flex flex-col items-center p-6 bg-brandGray rounded-2xl w-full sm:w-1/2 hover:border-skandia border border-transparent transition-all group">
+                            <div class="w-16 h-16 bg-skandia/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i class="far fa-envelope text-3xl text-skandia"></i>
+                            </div>
+                            <h4 class="text-white font-bold text-xl mb-1">Correo Electrónico</h4>
+                            <p class="text-skandia text-sm md:text-base break-all mb-2">mbohorquez@fp.skandia.com.co</p>
+                            <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Envíame un mensaje</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brandDark border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-skandia flex items-center justify-center text-brandDark font-bold text-xl">
+                        MB
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg block text-white tracking-tight">Melba Bohorquez Velásquez</span>
+                        <span class="text-xs text-gray-400 uppercase tracking-wider">Financial Planner | Skandia</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4 bg-brandGray px-4 py-2 rounded-lg border border-gray-700">
+                    <i class="fas fa-check-circle text-skandia"></i>
+                    <span class="text-sm font-medium text-gray-300">Profesional Certificada por AMV</span>
+                </div>
+            </div>
+            
+            <div class="mt-8 border-t border-gray-800 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between text-xs text-gray-500">
+                <p>&copy; 2026 Melba Carolina Bohorquez Velásquez. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Basado en el modelo global de Skandia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts (Interacciones, Gráfica y Animaciones) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Menú Móvil ---
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const navLinks = menu.querySelectorAll('a');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // --- 2. Scroll Sticky Nav ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-lg', 'bg-brandDark/95');
+                    navbar.classList.remove('bg-brandDark/90');
+                } else {
+                    navbar.classList.remove('shadow-lg', 'bg-brandDark/95');
+                    navbar.classList.add('bg-brandDark/90');
+                }
+            });
+
+            // --- 3. Animaciones al Scroll (Intersection Observer) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Animación de contadores de números
+                        if(entry.target.classList.contains('hover-card')) {
+                            const counters = entry.target.querySelectorAll('.counter');
+                            counters.forEach(counter => {
+                                const target = +counter.getAttribute('data-target');
+                                const duration = 2000; // ms
+                                const increment = target / (duration / 16); // 60fps
+                                
+                                let current = 0;
+                                const updateCounter = () => {
+                                    current += increment;
+                                    if (current < target) {
+                                        counter.innerText = Number.isInteger(target) ? Math.ceil(current) : current.toFixed(1);
+                                        requestAnimationFrame(updateCounter);
+                                    } else {
+                                        counter.innerText = target;
+                                    }
+                                };
+                                updateCounter();
+                                counter.classList.remove('counter'); // Para que solo se anime una vez
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+            // --- 4. Gráfica Interactiva con Chart.js ---
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            // Crear gradiente para la línea
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(0, 209, 84, 0.5)'); // Verde Skandia transparente
+            gradient.addColorStop(1, 'rgba(0, 209, 84, 0.0)');
+
+            const data = {
+                labels: ['Año 1', 'Año 5', 'Año 10', 'Año 15', 'Año 20', 'Retiro'],
+                datasets: [
+                    {
+                        label: 'Con Planeación Skandia',
+                        data: [10, 25, 55, 100, 180, 300], // Valores simulados exponenciales
+                        borderColor: '#00D154',
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#0B1120',
+                        pointBorderColor: '#00D154',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Ahorro Tradicional',
+                        data: [10, 20, 35, 50, 65, 80], // Valores simulados lineales
+                        borderColor: '#4B5563', // Gris
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        pointHoverRadius: 0,
+                        fill: false,
+                        tension: 0.1
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#9CA3AF',
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1E293B',
+                            titleColor: '#00D154',
+                            bodyColor: '#fff',
+                            borderColor: '#374151',
+                            borderWidth: 1,
+                            padding: 10,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Crecimiento estimado';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            display: false, // Ocultar eje Y para que se vea más limpio
+                            beginAtZero: true
+                        },
+                        x: {
+                            grid: {
+                                color: '#374151',
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+</html>
