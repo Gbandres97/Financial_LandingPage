@@ -420,11 +420,29 @@
     </section>
 
     <!-- Contact Section / CTA -->
+    <!-- ... existing code ... -->
+                <!-- Servicio 4: Créditos -->
+                <div class="group bg-brandDark p-8 rounded-3xl border border-gray-700 hover:border-skandia transition-all duration-300 flex flex-col sm:flex-row gap-6 fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-skandia to-skandia-dark flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-hand-holding-usd text-2xl text-brandDark"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2 group-hover:text-skandia transition-colors">Créditos</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Liquidez estratégica sin afectar ahorros e inversiones. Respaldado por el Fondo de Pensiones Voluntarias Skandia Multifund o Fondo Alternativo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section / CTA -->
     <section id="contacto" class="py-24 bg-skandia relative overflow-hidden">
         <!-- Elementos decorativos del fondo -->
         <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBoNDB2NDBIMHoiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTIwIDIwTDAgMG00MCAwbC0yMCAyMG0yMCAyMEwyMCAyMG0wIDBsLTIwIDIwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4=')]"></div>
         
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <h2 class="text-4xl md:text-5xl font-bold text-brandDark mb-6 fade-in-up">Empieza a construir tu futuro hoy</h2>
             <p class="text-brandDark/80 font-medium text-lg mb-10 max-w-2xl mx-auto fade-in-up" style="transition-delay: 0.1s;">
                 Como tu Financial Planner, estoy aquí para guiarte en cada paso. Escríbeme y agendemos nuestro primer diagnóstico gratuito.
@@ -435,42 +453,84 @@
                     
                     <!-- Columna Izquierda: Foto y Perfil -->
                     <div class="lg:w-1/3 flex flex-col items-center text-center">
-                        <!-- Contenedor circular para la foto -->
                         <div class="w-48 h-48 rounded-full border-4 border-skandia overflow-hidden shadow-[0_0_25px_rgba(0,209,84,0.3)] mb-5 bg-brandGray">
                             <!-- IMPORTANTE: REEMPLAZA EL ENLACE "src" CON LA RUTA DE TU FOTO REAL -->
                             <img src="https://github.com/Gbandres97/Financial_LandingPage/blob/main/CarolinaBohorquez/ImgProfile.png?raw=true" alt="Melba Carolina Bohorquez Veleasquez" class="w-full h-full object-cover">
                         </div>
-                        <h3 class="text-white font-bold text-2xl">Melba Carolina Bohorquez Velasquez</h3>
+                        <h3 class="text-white font-bold text-2xl">Melba Bohorquez</h3>
                         <p class="text-skandia font-medium uppercase tracking-wide text-sm mt-1">Financial Planner</p>
                     </div>
 
-                    <!-- Columna Derecha: Botones de Contacto -->
-                    <div class="lg:w-2/3 w-full flex flex-col sm:flex-row gap-6">
-                        <!-- WhatsApp -->
-                        <a href="https://wa.me/573134971974?text=Hola%20Melba,%20quisiera%20asesor%C3%ADa%20financiera" target="_blank" class="flex flex-col items-center p-6 bg-brandGray rounded-2xl w-full sm:w-1/2 hover:border-skandia border border-transparent transition-all group">
-                            <div class="w-16 h-16 bg-[#25D366]/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                <i class="fab fa-whatsapp text-3xl text-[#25D366]"></i>
-                            </div>
-                            <h4 class="text-white font-bold text-xl mb-1">WhatsApp</h4>
-                            <p class="text-skandia font-mono mb-2">+57 313 497 1974</p>
-                            <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Escríbeme ahora</span>
-                        </a>
+                    <!-- Columna Derecha: Botones de Contacto y Redes -->
+                    <div class="lg:w-2/3 w-full flex flex-col gap-6">
+                        
+                        <!-- Fila 1: Medios de contacto principales -->
+                        <div class="flex flex-col sm:flex-row gap-6">
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/573134971974?text=Hola%20Melba,%20quisiera%20asesor%C3%ADa%20financiera" target="_blank" class="flex flex-col items-center p-6 bg-brandGray rounded-2xl w-full sm:w-1/2 hover:border-skandia border border-transparent transition-all group">
+                                <div class="w-16 h-16 bg-[#25D366]/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-whatsapp text-3xl text-[#25D366]"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-xl mb-1">WhatsApp</h4>
+                                <p class="text-skandia font-mono mb-2">+57 313 497 1974</p>
+                                <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Escríbeme ahora</span>
+                            </a>
 
-                        <!-- Email -->
-                        <a href="mailto:mbohorquez@fp.skandia.com.co" class="flex flex-col items-center p-6 bg-brandGray rounded-2xl w-full sm:w-1/2 hover:border-skandia border border-transparent transition-all group">
-                            <div class="w-16 h-16 bg-skandia/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                <i class="far fa-envelope text-3xl text-skandia"></i>
-                            </div>
-                            <h4 class="text-white font-bold text-xl mb-1">Correo Electrónico</h4>
-                            <p class="text-skandia text-sm md:text-base break-all mb-2">mbohorquez@fp.skandia.com.co</p>
-                            <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Envíame un mensaje</span>
-                        </a>
+                            <!-- Email -->
+                            <a href="mailto:mbohorquez@fp.skandia.com.co" class="flex flex-col items-center p-6 bg-brandGray rounded-2xl w-full sm:w-1/2 hover:border-skandia border border-transparent transition-all group">
+                                <div class="w-16 h-16 bg-skandia/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                    <i class="far fa-envelope text-3xl text-skandia"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-xl mb-1">Correo</h4>
+                                <p class="text-skandia text-sm md:text-base break-all mb-2">mbohorquez@fp.skandia.com.co</p>
+                                <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Envíame un mensaje</span>
+                            </a>
+                        </div>
+
+                        <!-- Fila 2: Redes Sociales -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <!-- LinkedIn -->
+                            <!-- REEMPLAZA EL "#" EN href CON EL ENLACE REAL DE LINKEDIN -->
+                            <a href="https://www.linkedin.com/in/carolinabohorquezmanejofinanzaspersonales/" target="_blank" class="flex flex-col items-center p-4 bg-brandGray rounded-2xl w-full hover:border-[#0A66C2] border border-transparent transition-all group hover:shadow-[0_0_15px_rgba(10,102,194,0.2)]">
+                                <div class="w-12 h-12 bg-[#0A66C2]/10 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-linkedin-in text-2xl text-[#0A66C2]"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-1">LinkedIn</h4>
+                                <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Conectar</span>
+                            </a>
+                            
+                            <!-- Instagram -->
+                            <!-- REEMPLAZA EL "#" EN href CON EL ENLACE REAL DE INSTAGRAM -->
+                            <a href="https://www.instagram.com/finanzas.carolinabohorquez?igsi=bTdheDZsbGYzaTZm" target="_blank" class="flex flex-col items-center p-4 bg-brandGray rounded-2xl w-full hover:border-[#E1306C] border border-transparent transition-all group hover:shadow-[0_0_15px_rgba(225,48,108,0.2)]">
+                                <div class="w-12 h-12 bg-[#E1306C]/10 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-instagram text-2xl text-[#E1306C]"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-1">Instagram</h4>
+                                <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Seguir</span>
+                            </a>
+
+                            <!-- TikTok -->
+                            <!-- REEMPLAZA EL "#" EN href CON EL ENLACE REAL DE TIKTOK -->
+                            <a href="https://www.tiktok.com/@carolinabohorquez.corp" target="_blank" class="flex flex-col items-center p-4 bg-brandGray rounded-2xl w-full hover:border-white border border-transparent transition-all group hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                                <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fab fa-tiktok text-2xl text-white"></i>
+                                </div>
+                                <h4 class="text-white font-bold text-lg mb-1">TikTok</h4>
+                                <span class="text-xs text-gray-400 group-hover:text-white transition-colors">Ver videos</span>
+                            </a>
+                        </div>
+
                     </div>
-
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Footer -->
+<!-- ... existing code ... -->
+```eof
+
+Recuerda buscar en el código los signos `#` dentro de los atributos `href="#"` de cada red social, y cambiarlos por los enlaces reales a los perfiles de tu mamá. Puedes comprobar los cambios desde el botón *Preview*.
 
     <!-- Footer -->
     <footer class="bg-brandDark border-t border-gray-800 py-12">
